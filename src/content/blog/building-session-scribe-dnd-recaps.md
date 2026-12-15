@@ -29,7 +29,7 @@ My Windows PC has an RTX 5070 Ti with 16 GB of video memory. That made local tra
 
 The app uses React and TypeScript, a Node.js backend, and SQLite. FFmpeg prepares the recordings, and Python workers run faster-whisper for transcription. For mixed recordings, a separate model tries to distinguish the voices.
 
-I kept both local Ollama and hosted OpenAI options for recaps. I can transcribe on my GPU and send only the text to a hosted model, although that still means the transcript leaves my computer.
+I tried both local Ollama and hosted OpenAI models for recaps, and eventually kept only OpenAI because it was more accurate. I can transcribe on my GPU and send only the text to a hosted model, although that still means the transcript leaves my computer.
 
 One early test processed a recording just over three hours long in about 37 minutes, including audio preparation, speaker separation, and transcription. That showed the PC could handle the workload. It didn't tell me how accurately every word or speaker had been recognized.
 
@@ -73,7 +73,7 @@ Its most useful contribution was questioning the direction. We had a simple draf
 
 I asked Claude to restore the compact approach as the default and prepare a capped full-session run.
 
-The simpler route sends short speaker-turn lines with IDs that map back to the original passages. It extracts events from larger transcript windows, checks their evidence in batches, and writes an overview from the retained details. The older multi-stage route remains available.
+The simpler route sends short speaker-turn lines with IDs that map back to the original passages. It extracts events from larger transcript windows, checks their evidence in batches, and writes an overview from the retained details. I later removed the older multi-stage route.
 
 ![The transcript after following the recap's 00:13 evidence link, with the supporting dialogue highlighted.](../../assets/images/session-scribe-transcript-source.jpg)
 
