@@ -29,7 +29,7 @@ My Windows PC has an RTX 5070 Ti with 16 GB of video memory. That made local tra
 
 The app uses React and TypeScript, a Node.js backend, and SQLite. FFmpeg prepares the recordings, and Python workers run faster-whisper for transcription. For mixed recordings, a separate model tries to distinguish the voices.
 
-I tried both local Ollama and hosted OpenAI models for recaps, and eventually kept only OpenAI because it was more accurate. I can transcribe on my GPU and send only the text to a hosted model, although that still means the transcript leaves my computer.
+I originally tried both local Ollama and hosted OpenAI models for recaps. In an October 4 comparison, the local Qwen3 8B model got two of four key events right; OpenAI got all four. I removed local recaps on November 16. Recaps now always use OpenAI, while transcription still runs on my GPU. Only the text goes to the hosted model, but that still means the transcript leaves my computer.
 
 One early test processed a recording just over three hours long in about 37 minutes, including audio preparation, speaker separation, and transcription. That showed the PC could handle the workload. It didn't tell me how accurately every word or speaker had been recognized.
 
@@ -73,7 +73,7 @@ Its most useful contribution was questioning the direction. We had a simple draf
 
 I asked Claude to restore the compact approach as the default and prepare a capped full-session run.
 
-The simpler route sends short speaker-turn lines with IDs that map back to the original passages. It extracts events from larger transcript windows, checks their evidence in batches, and writes an overview from the retained details. I later removed the older multi-stage route.
+The simpler route sends short speaker-turn lines with IDs that map back to the original passages. It extracts events from larger transcript windows, checks their evidence in batches, and writes an overview from the retained details. I removed the older multi-stage route on November 16. I hadn't used it since the compact approach became the default.
 
 ![The transcript after following the recap's 00:13 evidence link, with the supporting dialogue highlighted.](../../assets/images/session-scribe-transcript-source.jpg)
 
@@ -101,7 +101,7 @@ That was much closer to what I had wanted from the beginning.
 
 Codex and Claude helped with planning, implementation, debugging, and reviewing each other's work. The strongest checks still came from the recording and the draft I had listened through myself.
 
-Session Scribe preserves original transcript text, corrections, citations, and drafts. Changes to the source make earlier recaps stale, and acceptance into campaign history is a separate action. The full-session drafts inspected for this post remain unaccepted in the library.
+Session Scribe preserves original transcript text, corrections, citations, and drafts. Changes to the source make earlier recaps stale, and acceptance into campaign history is a separate action. By mid-November, I had accepted the final recaps for both full sessions (the combined October 3 session and the October 18 game) into campaign history.
 
 I haven't demonstrated a reliable “fix any full-session recap in under ten minutes” workflow. Speaker uncertainty, campaign vocabulary, duplicated details, and review effort remain work to do.
 
