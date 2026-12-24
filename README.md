@@ -58,21 +58,21 @@ src/
 
 ## Getting started
 
-Requires Node.js 24 (`.nvmrc`) and npm.
+Requires Node.js 24 (`.nvmrc`) and pnpm.
 
 ```bash
 nvm install && nvm use
-npm ci
-npm run dev
+pnpm install --frozen-lockfile
+pnpm run dev
 ```
 
 | Command | What it does |
 | --- | --- |
-| `npm run dev` | Start the Astro dev server |
-| `npm run check` | Type-check with `astro check` |
-| `npm run build` | Type-check, build to `dist/`, then generate the CSP |
-| `npm run preview` | Serve the built site locally |
-| `npm run deploy` | Build and deploy with Wrangler (normally CI does this) |
+| `pnpm run dev` | Start the Astro dev server |
+| `pnpm run check` | Type-check with `astro check` |
+| `pnpm run build` | Type-check, build to `dist/`, then generate the CSP |
+| `pnpm run preview` | Serve the built site locally |
+| `pnpm run deploy` | Build and deploy with Wrangler (normally CI does this) |
 
 ## Writing posts
 
@@ -111,7 +111,7 @@ Put images that posts or pages reference in `src/assets/images/` and link them w
 
 `public/_headers` sets `X-Content-Type-Options`, `Referrer-Policy`, HSTS, `X-Frame-Options`, `Cross-Origin-Opener-Policy`, `Permissions-Policy`, and long-lived caching for `/_astro/*`. After `astro build`, `scripts/csp-headers.mjs` hashes every inline `<script>` in `dist/` and adds a `Content-Security-Policy` to the `/*` rule, so scripts never need `'unsafe-inline'`. Styles do allow `'unsafe-inline'`, because Shiki code blocks use `style=""` attributes.
 
-If you add a third-party script, font, iframe, or image host, add its origin to the directives in `scripts/csp-headers.mjs`. Otherwise the browser blocks it on the live site. `npm run dev` doesn't send these headers, so check the branch Preview URL.
+If you add a third-party script, font, iframe, or image host, add its origin to the directives in `scripts/csp-headers.mjs`. Otherwise the browser blocks it on the live site. `pnpm run dev` doesn't send these headers, so check the branch Preview URL.
 
 ## Analytics
 
@@ -121,7 +121,7 @@ Cloudflare Web Analytics is turned on for the `salcastoro.com` zone with automat
 
 `src/styles/global.css` loads Tailwind and the legacy `tailwind.config.mjs` design tokens. Dark mode uses the `.dark` class that the theme toggle sets on `<html>`. Tailwind 4 targets Safari 16.4+, Chromium 111+, and Firefox 128+.
 
-`package.json` overrides `postcss-selector-parser` to 6.1.5 for `@tailwindcss/typography`; revisit it when upgrading that plugin. TypeScript stays on 5.9.x for compatibility with `@astrojs/check`.
+`pnpm-workspace.yaml` overrides `postcss-selector-parser` to 6.1.5 for `@tailwindcss/typography`; revisit it when upgrading that plugin. TypeScript stays on 5.9.x for compatibility with `@astrojs/check`.
 
 ## Deployment
 
@@ -129,10 +129,10 @@ The site is a Cloudflare Worker with static assets (migrated from Cloudflare Pag
 
 - **Worker**: `personal-blog-site`, custom domain `salcastoro.com` (also https://personal-blog-site.salcastoro.workers.dev)
 - **www**: `www.salcastoro.com` 301-redirects to the apex using a zone Redirect Rule
-- **Production**: every push to `main` runs Workers Builds: `npm run build`, then `npx wrangler deploy`
-- **Previews**: pushes to other branches run `npx wrangler preview`, which creates a Preview URL for that branch and comments it on the pull request
+- **Production**: every push to `main` runs Workers Builds: `pnpm run build`, then `pnpm exec wrangler deploy`
+- **Previews**: pushes to other branches run `pnpm exec wrangler preview`, which creates a Preview URL for that branch and comments it on the pull request
 - **Node.js**: Workers Builds uses the version in `.nvmrc`
 
-To deploy by hand (for example, if CI is down): `npm run deploy`. Wrangler needs to be logged in (`npx wrangler login`).
+To deploy by hand (for example, if CI is down): `pnpm run deploy`. Wrangler needs to be logged in (`pnpm exec wrangler login`).
 
 Use Wrangler for this project. The `cf` CLI can't build Astro 6 or later yet.

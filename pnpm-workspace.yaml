@@ -1,0 +1,11 @@
+# One dependency store shared by every checkout, so a new worktree installs in moments.
+# Don't edit files in node_modules: every worktree would see the change.
+virtualStoreType: global
+
+# Packages allowed to run install scripts; pnpm blocks the rest.
+allowBuilds:
+  esbuild: true
+  workerd: true
+
+overrides:
+  '@tailwindcss/typography>postcss-selector-parser': '6.1.5'

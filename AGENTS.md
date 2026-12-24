@@ -8,18 +8,18 @@ Sal Castoro's personal site and blog, https://salcastoro.com. It's a static Astr
 
 ## Commands
 
-Use Node 24 (`nvm use`, from `.nvmrc`) and npm.
+Use Node 24 (`nvm use`, from `.nvmrc`) and pnpm.
 
 ```bash
-npm ci            # install
-npm run dev       # dev server
-npm run check     # astro check (type-check)
-npm run build     # astro check && astro build -> dist/, then add the CSP to dist/_headers
-npm run preview   # serve dist/
-npm run deploy    # build + wrangler deploy (CI normally does this)
+pnpm install --frozen-lockfile  # install
+pnpm run dev                    # dev server
+pnpm run check                  # astro check (type-check)
+pnpm run build                  # astro check && astro build -> dist/, then add the CSP to dist/_headers
+pnpm run preview                # serve dist/
+pnpm run deploy                 # build + wrangler deploy (CI normally does this)
 ```
 
-There is no lint, unit-test, or e2e setup. `npm run build` is the gate: it must pass with 0 errors before you push.
+There is no lint, unit-test, or e2e setup. `pnpm run build` is the gate: it must pass with 0 errors before you push.
 
 ## Layout
 
@@ -46,7 +46,7 @@ There is no lint, unit-test, or e2e setup. `npm run build` is the gate: it must 
 ## Deployment
 
 - Cloudflare Worker `personal-blog-site`, configured in `wrangler.jsonc` (assets from `./dist`, `404-page` not-found handling, custom domain `salcastoro.com`).
-- **Workers Builds** is connected to GitHub: pushes to `main` deploy to production (`npx wrangler deploy`); other branches create a Preview (`npx wrangler preview`) with a URL commented on the PR.
+- **Workers Builds** is connected to GitHub: pushes to `main` deploy to production (`pnpm exec wrangler deploy`); other branches create a Preview (`pnpm exec wrangler preview`) with a URL commented on the PR.
 - `www.salcastoro.com` 301-redirects to the apex using a zone Redirect Rule (not in this repo).
 - Zone URL Rewrite Rules (phase `http_request_transform`, not in this repo) serve the static `.md` file when a request's `Accept` header includes `text/markdown`, so these pages need no Worker compute. They cover `/`, `/about/`, `/blog/`, and `/blog/<slug>/`. New posts are covered automatically. A new top-level page needs its own `*.md.ts` endpoint, a `Vary: Accept` entry in `public/_headers`, and a new rule. Every post needs a `.md` file or Markdown requests return a 404, which is why noindex posts get a short stub.
 - The rules can't be tested on Preview URLs because they only apply on `salcastoro.com`. To change them with `cf`, read the entrypoint first because an update replaces every rule, and pass the payload with `--body` (`cf rulesets entrypoint update http_request_transform -z salcastoro.com --body ...`).
