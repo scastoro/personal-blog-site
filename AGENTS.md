@@ -8,7 +8,7 @@ Sal Castoro's personal site and blog, https://salcastoro.com. It's a static Astr
 
 ## Commands
 
-Use Node 24 (`nvm use`, from `.nvmrc`) and pnpm.
+Use pnpm. It downloads the Node 24 version locked for this project and uses it for `pnpm run` and `pnpm exec`, so nvm isn't needed. Keep `.nvmrc`: Workers Builds reads it.
 
 ```bash
 pnpm install --frozen-lockfile  # install

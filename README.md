@@ -58,10 +58,9 @@ src/
 
 ## Getting started
 
-Requires Node.js 24 (`.nvmrc`) and pnpm.
+Requires [pnpm](https://pnpm.io/installation), which downloads the right Node.js 24 version itself.
 
 ```bash
-nvm install && nvm use
 pnpm install --frozen-lockfile
 pnpm run dev
 ```
